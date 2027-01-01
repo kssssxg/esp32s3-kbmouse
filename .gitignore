@@ -1,0 +1,26 @@
+# ---------- Firmware (Arduino) build output ----------
+/1/build/
+/1/build_new/
+*.bin
+*.elf
+*.map
+*.hex
+
+# ---------- Android / Gradle ----------
+/android-app-h5/.gradle/
+/android-app-h5/build/
+/android-app-h5/app/build/
+/android-app-h5/local.properties
+*.apk
+*.aab
+
+# ---------- Web frontend ----------
+/android-app-h5/web/node_modules/
+/android-app-h5/app/src/main/assets/www/
+
+# ---------- IDE / OS ----------
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

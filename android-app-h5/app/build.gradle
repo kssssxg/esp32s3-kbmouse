@@ -1,0 +1,42 @@
+// app 模块构建配置
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'com.dsh.blekeyboard.h5'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.dsh.blekeyboard.h5"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // 前端构建产物直接打进 assets/www
+    sourceSets {
+        main {
+            assets.srcDirs = ['src/main/assets']
+        }
+    }
+}
+
+dependencies {
+    // WindowCompat / ViewCompat insets 支持
+    implementation 'androidx.core:core:1.13.1'
+    // WebViewAssetLoader + WebSettingsCompat（离线 https 资源、深色策略）
+    implementation 'androidx.webkit:webkit:1.11.0'
+    // 汉字转拼音（与旧版一致）
+    implementation 'com.belerweb:pinyin4j:2.5.1'
+}

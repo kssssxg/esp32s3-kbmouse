@@ -1,0 +1,146 @@
+/* ============================================================
+   ESP 键盘 · 设计令牌
+   色彩语言直接取自硬件本身：LED 八色预设 = 界面语义色。
+   琥珀(#FFB547) 是主强调，也是"常驻锁定"的颜色；
+   玫红是一次性锁定/危险；青绿是连接/呼吸状态。
+   ============================================================ */
+
+:root {
+  /* —— 圆角体系：键帽 12 / 卡片 20 / 抽屉 28 / 药丸全圆 —— */
+  --r-cap: 12px;
+  --r-card: 20px;
+  --r-sheet: 28px;
+  --r-pill: 999px;
+  --r-chip: 14px;
+
+  /* —— 间距节奏（4 的倍数） —— */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s7: 32px;
+  --s8: 40px;
+
+  /* —— 动效 —— */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-micro: 110ms;
+  --t-page: 240ms;
+  --t-sheet: 320ms;
+
+  /* —— 字体 —— */
+  --font-ui: system-ui, -apple-system, "Noto Sans SC", "PingFang SC",
+             "Microsoft YaHei", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* —— LED 语义色（两套主题共用色相，只调明度） —— */
+  --led-green: #3ddc97;
+  --led-blue: #4d9dff;
+  --led-red: #ff5c5c;
+  --led-purple: #a98bff;
+  --led-orange: #ffb547;
+  --led-cyan: #37d7e8;
+  --led-white: #ffffff;
+  --led-off: #3a4048;
+}
+
+/* ================= 深色（默认） ================= */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0e1116;
+  --bg-sunken: #090b0f;
+  --surface: #16181d;
+  --surface-2: #1e2128;
+  --surface-3: #262a33;
+  --surface-glass: rgba(22, 24, 29, 0.72);
+
+  --hairline: rgba(255, 255, 255, 0.07);
+  --hairline-strong: rgba(255, 255, 255, 0.13);
+
+  --text: #eceef2;
+  --text-dim: #9aa1ad;
+  --text-faint: #636a76;
+
+  --accent: #ffb547;         /* 文字/描边用 */
+  --accent-solid: #ffb547;   /* 填充用，配深色字 */
+  --accent-ink: #1a1200;     /* 填充上的字色 */
+  --accent-soft: rgba(255, 181, 71, 0.14);
+
+  --ok: #3ddc97;
+  --ok-soft: rgba(61, 220, 151, 0.14);
+  --danger: #ff5c5c;
+  --danger-soft: rgba(255, 92, 92, 0.14);
+  --info: #37d7e8;
+  --info-soft: rgba(55, 215, 232, 0.14);
+  --violet: #a98bff;
+  --violet-soft: rgba(169, 139, 255, 0.16);
+
+  /* 键帽：上亮下暗的金属感 */
+  --cap-top: #262a33;
+  --cap-bot: #1b1e25;
+  --cap-edge: #0b0d11;
+  --cap-text: #dfe3ea;
+  --cap-fn-text: #9aa1ad;
+
+  --shadow-cap: 0 2px 0 0 var(--cap-edge), 0 3px 7px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 8px 24px rgba(0, 0, 0, 0.28);
+  --shadow-sheet: 0 -8px 40px rgba(0, 0, 0, 0.55);
+
+  --scrim: rgba(4, 6, 9, 0.62);
+}
+
+/* ================= 浅色 ================= */
+[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f3f4f6;
+  --bg-sunken: #e9ebef;
+  --surface: #ffffff;
+  --surface-2: #f7f8fa;
+  --surface-3: #edeff3;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+
+  --hairline: rgba(16, 20, 28, 0.08);
+  --hairline-strong: rgba(16, 20, 28, 0.14);
+
+  --text: #14171d;
+  --text-dim: #5a6472;
+  --text-faint: #8b94a2;
+
+  --accent: #b3700a;
+  --accent-solid: #ffb547;
+  --accent-ink: #221600;
+  --accent-soft: rgba(255, 181, 71, 0.22);
+
+  --ok: #12996a;
+  --ok-soft: rgba(18, 153, 106, 0.12);
+  --danger: #d93b3b;
+  --danger-soft: rgba(217, 59, 59, 0.1);
+  --info: #0e8fa3;
+  --info-soft: rgba(14, 143, 163, 0.1);
+  --violet: #6d4fd6;
+  --violet-soft: rgba(109, 79, 214, 0.1);
+
+  --cap-top: #ffffff;
+  --cap-bot: #f0f2f6;
+  --cap-edge: #d3d8e0;
+  --cap-text: #1a1f27;
+  --cap-fn-text: #66707e;
+
+  --shadow-cap: 0 2px 0 0 var(--cap-edge), 0 3px 8px rgba(18, 24, 34, 0.08);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 6px 20px rgba(22, 30, 44, 0.07);
+  --shadow-sheet: 0 -8px 36px rgba(22, 30, 44, 0.16);
+
+  --scrim: rgba(22, 28, 38, 0.38);
+}
+
+/* 系统安全区（Android 侧会通过 JS 覆盖，防止判断失败时贴边） */
+:root {
+  --inset-top: env(safe-area-inset-top, 0px);
+  --inset-bottom: env(safe-area-inset-bottom, 0px);
+  --inset-ime: 0px;
+}

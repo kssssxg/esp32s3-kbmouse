@@ -1,0 +1,2 @@
+rootProject.name = "ESP Keyboard H5"
+include ':app'
