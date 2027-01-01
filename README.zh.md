@@ -25,7 +25,6 @@
 - **文字输入引擎**：支持固件内置节奏、App 逐键控速、固件按包内参数调速三种发送模式，键间隔和换行停顿可调。中文可按 Windows Alt 码、Linux `Ctrl+Shift+U` 或无声调拼音输出。
 - **配套 App**：键盘、触摸板鼠标、手柄、遥控、灯光、设置六个页面；深色/浅色主题；**中文 / English 界面切换**；BLE 扫描、自动重连、MTU 调优；设备与手机配置冲突逐项选择。
 - **配置持久化**：设备名、MTU、发送模式和节奏存在 ESP32 的 NVS；App 偏好和语言存在安卓 SharedPreferences。
-- **附带的前身工程**：最早那套 [moyu](moyu/) ESP32 蓝牙键鼠遥控器也收在仓库里；它的 HID 报告描述符和按键逻辑是 S3 固件蓝牙 HID 模式的基础。
 
 ## 仓库结构
 
@@ -33,12 +32,6 @@
 esp32s3-kbmouse/
 ├─ README.md                 英文 README（GitHub 默认显示）
 ├─ README.zh.md              中文 README
-├─ moyu/                     原版经典 ESP32 蓝牙键鼠遥控器 —— 参考工程
-│  ├─ moyu.ino               主程序：BLE HID + 按键动作
-│  ├─ BLEHidCombo.h          键鼠复合 HID 报告描述符（被 1/ 沿用）
-│  ├─ MoyuButtons.h          按键扫描 / 消抖 / 按住时长测量
-│  ├─ button_test/           独立的按键测试 sketch
-│  └─ README.md              moyu 原始说明（中文）
 ├─ 1/                        ESP32-S3 固件 —— Arduino 工程
 │  ├─ 1.ino                  主固件：模式切换、HID、NUS 协议、灯效、手柄/遥控
 │  ├─ Buttons.h              五按键 GPIO 辅助
@@ -124,31 +117,6 @@ esp32s3-kbmouse/
 
 `1/build`、`1/build_new` 是本地编译产物，不进仓库。
 
-## `moyu/`：最早的蓝牙键鼠遥控器
-
-`moyu`（全称「ESP32 课间摸鱼遥控器（BLE 键鼠一体）」）比 ESP32-S3 这套更早。它是跑在**经典 ESP32**（Arduino 板型 `ESP32 Dev Module`）上的独立 Arduino 工程，用五个按键模拟蓝牙 HID 键盘 + 鼠标。它不用 USB HID、不用 NUS，也不连安卓 App，和 `1/1.ino` 不是一起烧的；把它收进仓库，是因为 S3 固件的蓝牙 HID 模式就是从它演化来的。
-
-和 `1/` 的关系：
-
-- `moyu/BLEHidCombo.h` 是键鼠复合 HID 报告描述符，`1/1.ino` 注释写明蓝牙报表映射是「moyu BLEHidCombo.h 原样」。
-- `moyu/MoyuButtons.h` 的按键扫描、消抖、按住时长测量是 `1/Buttons.h` 的来源（注释标「moyu 同款」）。
-- 三页面动作方案和五按键布局被 S3 固件的蓝牙模式沿用（`1/1.ino` 多处标「moyu 同款」）。
-
-这个独立工程原本的行为：
-
-| 按键 | 动作 |
-| --- | --- |
-| 上 | 鼠标滚轮上滚 ×3 |
-| 下 | 鼠标滚轮下滚 ×3 |
-| 左 | `空格`（暂停视频）→ 等 W → `Win+D`（回桌面）；`W = 按住时长 ÷ 10` ms，Win 按住 = `W − 50` ms，下限 30 ms |
-| 右 | Alt+F4 |
-| OK | 预留模式切换 —— 状态机已就位，目前只往串口打印 |
-
-- **接线**（经典 ESP32，内部上拉 `INPUT_PULLUP`，按键另一端接 GND）：上 GPIO32、下 GPIO33、左 GPIO25、右 GPIO26、OK GPIO27。
-- **蓝牙**：广播名 `bear big cow 13`，厂商 `bear`。在 Windows 蓝牙设置里配对一次（之前配过旧设备先删掉再配），之后上电自动回连。
-- **烧录**：Arduino IDE 选 `ESP32 Dev Module`，或在 `moyu/` 目录里用 `arduino-cli`，不依赖第三方库。可调宏和原始说明见 [moyu/README.md](moyu/README.md)。
-
-
 ## 安卓配套 App
 
 原生 WebView 壳（包名 `com.dsh.blekeyboard.h5`，minSdk 26）套 Vite + Vue 3 + TypeScript 界面。安卓 WebView 不支持 Web Bluetooth，所以 BLE 全走 Java 的 `BleClient`，通过 `EspBridge` JS 桥通信。
@@ -210,5 +178,4 @@ cd android-app-h5
 
 ## 致谢
 
-- 蓝牙 HID 模式源自仓库里附带的 [moyu](moyu/) 工程：键鼠报告描述符、按键扫描和三页面动作都被 `1/1.ino` 沿用。
 - 用到的开源组件：ESP32 Arduino 核心、Vue 3、Vite、pinyin4j。

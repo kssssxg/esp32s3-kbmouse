@@ -25,7 +25,6 @@ More captures live in [`android-app-h5/screenshots`](android-app-h5/screenshots)
 - **Text input engine**: firmware built-in pacing, app-paced per-key typing, or firmware-paced packet slicing with configurable key gap and newline pause. Chinese text can be sent via Windows Alt codes, Linux `Ctrl+Shift+U`, or toneless pinyin.
 - **Companion app**: keyboard, mouse touchpad, gamepad, remote, LED and settings pages; dark/light theme; **Chinese / English UI switch**; BLE scanning, reconnect and MTU tuning; device/phone configuration conflict resolution.
 - **Persistent settings**: device name, MTU, send mode and timing are stored in ESP32 NVS; app preferences and language are stored in Android SharedPreferences.
-- **Bundled predecessor**: the original [moyu](moyu/) ESP32 BLE keyboard/mouse remote lives in this repo too; its HID report map and button logic are the basis of the S3 firmware's Bluetooth HID mode.
 
 ## Repository layout
 
@@ -33,12 +32,6 @@ More captures live in [`android-app-h5/screenshots`](android-app-h5/screenshots)
 esp32s3-kbmouse/
 ├─ README.md                 English README (GitHub default)
 ├─ README.zh.md              Chinese README
-├─ moyu/                     original classic-ESP32 BLE keyboard & mouse remote — reference project
-│  ├─ moyu.ino               main sketch: BLE HID + button actions
-│  ├─ BLEHidCombo.h          keyboard + mouse combo HID report map (reused by 1/)
-│  ├─ MoyuButtons.h          button scanning / debounce / hold-time measurement
-│  ├─ button_test/           standalone button test sketch
-│  └─ README.md              original moyu notes (Chinese)
 ├─ 1/                        ESP32-S3 firmware — Arduino sketch
 │  ├─ 1.ino                  main firmware: modes, HID, NUS protocol, LED, gamepad/remote
 │  ├─ Buttons.h              five-button GPIO helpers
@@ -124,31 +117,6 @@ In this mode NUS is off and USB HID is not started, so the Android app cannot se
 
 Build directories (`1/build`, `1/build_new`) are local artifacts and are not committed.
 
-## `moyu/`: the original BLE keyboard & mouse remote
-
-`moyu` (Chinese title: 课间摸鱼遥控器, roughly "between-class slacking remote") predates the ESP32-S3 board. It is a standalone Arduino sketch for the **classic ESP32** (`ESP32 Dev Module`) that turns five buttons into a Bluetooth HID keyboard + mouse combo. It does not use USB HID, NUS or the Android app, and it is not flashed together with `1/1.ino`; it is kept here because the S3 firmware's Bluetooth HID mode is derived from it.
-
-How it relates to `1/`:
-
-- `moyu/BLEHidCombo.h` is the keyboard + mouse HID report map; `1/1.ino` states that its BLE report map is taken from it verbatim.
-- `moyu/MoyuButtons.h` is the scan / debounce / hold-duration source for `1/Buttons.h`.
-- The three-page action scheme and five-button layout are inherited by the S3 firmware's Bluetooth mode (`1/1.ino` marks them "moyu 同款" — same as moyu).
-
-What the standalone sketch does:
-
-| Button | Action |
-| --- | --- |
-| Up | Mouse wheel up ×3 |
-| Down | Mouse wheel down ×3 |
-| Left | Space (pause video) → wait W → Win+D (show desktop); `W = hold duration ÷ 10` ms, Win hold = `W − 50` ms with a 30 ms floor |
-| Right | Alt+F4 |
-| OK | Reserved page switch — the state machine is in place, currently only prints to serial |
-
-- **Wiring** (classic ESP32, `INPUT_PULLUP`, other side to GND): Up GPIO32, Down GPIO33, Left GPIO25, Right GPIO26, OK GPIO27.
-- **Bluetooth**: advertises as `bear big cow 13`, manufacturer `bear`. Pair once in Windows Bluetooth settings (remove any old pairing first); after that it reconnects automatically on power-up.
-- **Build**: Arduino IDE board `ESP32 Dev Module`, or `arduino-cli` from inside `moyu/` (no third-party libraries). Tunable macros and the original notes are in [moyu/README.md](moyu/README.md) (Chinese).
-
-
 ## Android companion app
 
 The app is a native Android WebView shell (`com.dsh.blekeyboard.h5`, minSdk 26) with a Vite + Vue 3 + TypeScript interface. Android WebView does not support Web Bluetooth, so all BLE traffic goes through the Java `BleClient` via the `EspBridge` JavaScript bridge.
@@ -210,5 +178,4 @@ Output: `android-app-h5/app/build/outputs/apk/debug/app-debug.apk`. If your Grad
 
 ## Credits
 
-- The Bluetooth HID mode is derived from the bundled [moyu](moyu/) project: its keyboard + mouse report map, button scanning and three-page actions are reused in `1/1.ino`.
 - Built with the ESP32 Arduino core, Vue 3, Vite and pinyin4j.
