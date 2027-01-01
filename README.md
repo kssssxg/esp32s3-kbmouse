@@ -174,7 +174,15 @@ Output: `android-app-h5/app/build/outputs/apk/debug/app-debug.apk`. If your Grad
 - The app needs an actual Android phone with BLE and the flashed ESP32-S3 to control hardware. The browser preview is UI-only.
 - Firmware comments and the app's detailed development notes are in Chinese. The app UI itself is fully bilingual.
 - Raw HID `usage` and command syntax are specific to this firmware; notifications from unknown firmware versions are reported in the app console.
-- No open-source license has been attached yet; add one before redistributing.
+
+## License
+
+This project is licensed under the **MIT + No Capture License (MITNC-1.1)**, SPDX identifier `LicenseRef-MITNC-1.1`. It is a source-available license, not an OSI-approved open-source license. The full binding text is in [LICENSE](LICENSE).
+
+`NC` stands for **No Capture**, not NonCommercial. In short, everyone except an "Excluded Party" receives MIT-style rights to use, copy, modify, distribute and sell the work; the license withholds those rights from AI labs that engage in the asymmetric research-restriction or VIP-gating conduct defined in Section 2, with a 30-day cure path. Read the license for the exact definitions and conditions.
+
+Copyright (c) 2026 kssssxg.
+
 
 ## Credits
 

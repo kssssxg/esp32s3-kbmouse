@@ -174,7 +174,15 @@ cd android-app-h5
 - App 要控制硬件，需要一台支持 BLE 的安卓真机加上刷好固件的 ESP32-S3。浏览器里只能看界面。
 - 固件注释和 App 原开发说明是中文；App 界面本身已经是中英双语。
 - 原始 HID `usage` 和指令语法是这套固件专用；遇到不认识的固件版本，回执会显示在 App 控制台里。
-- 目前还没挂开源许可证，公开分发前请自己补一份 LICENSE。
+
+## 许可证
+
+本项目采用 **MIT + No Capture License（MITNC-1.1）**，SPDX 标识为 `LicenseRef-MITNC-1.1`。这是源码可用（source-available）许可证，不是 OSI 认证的开源许可证，完整条款以 [LICENSE](LICENSE) 为准。
+
+`NC` 指 **No Capture**，不是 NonCommercial（非商业使用）。简单说：除许可证第 2 节定义的「被排除方」外，任何人都获得与 MIT 类似的权限，可以自由使用、复制、修改、分发和商用；被排除的主要是实施不对称研究限制或 VIP 门控行为的 AI 实验室，并留有 30 天整改恢复条款。具体定义以许可证正文为准。
+
+Copyright (c) 2026 kssssxg。
+
 
 ## 致谢
 
